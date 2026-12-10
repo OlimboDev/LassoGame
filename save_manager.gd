@@ -126,7 +126,7 @@ func _spawned_list(level: Node) -> Array:
 			list.append([
 				node.scene_file_path,
 				node.global_position.x, node.global_position.y,
-				node.size.x, node.size.y,
+				node.width, node.height,
 				node.get_meta("origin", ""), node.get_meta("origin_name", ""),
 			])
 	return list
@@ -252,7 +252,12 @@ func _create_spawned_blocks(level: Node, saved: Dictionary) -> void:
 			continue
 
 		var block: Node2D = load(block_data[SPAWNED_SCENE_PATH]).instantiate()
-		block.size = Vector2(block_data[SPAWNED_WIDTH], block_data[SPAWNED_HEIGHT])
+		block.add_to_group("spawned")
+		block.add_to_group("platform")
+		
+		block.set("width", int(block_data[SPAWNED_WIDTH]))
+		block.set("height", int(block_data[SPAWNED_HEIGHT]))
+		
 		if block_data.size() >= SPAWNED_FULL_SIZE:
 			block.set_meta("origin", block_data[SPAWNED_ORIGIN_LEVEL])
 			block.set_meta("origin_name", block_data[SPAWNED_ORIGIN_NODE])

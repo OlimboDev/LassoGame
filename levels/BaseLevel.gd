@@ -2,13 +2,13 @@ class_name BaseLevel
 extends Node2D
 
 @onready var lasso: Lasso = $Lasso
-@onready var restart_menu: Control = $CanvasLayer/MarginContainer/restart_menu
 @onready var victory_menu: Control = $CanvasLayer/MarginContainer/victory_menu
-
+@export var music: AudioStream
 var selected_blocks: Dictionary = {}
-
+var lasso_was_on: bool = false
 
 func _ready() -> void:
+	Music.play_music(music)
 	SaveManager.apply_save()
 	SaveManager.max_level = maxi(SaveManager.max_level, SaveManager.level_number())
 	PauseHandler.enabled = true
@@ -27,6 +27,10 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if SaveManager.lasso_on != lasso_was_on:
+		lasso_was_on = SaveManager.lasso_on
+		_show_blocked(lasso_was_on)
+	
 	if not SaveManager.lasso_on:
 		return
 
@@ -44,13 +48,20 @@ func _process(_delta: float) -> void:
 		_place_carried()
 
 func _get_platforms() -> Array:
-	return get_children().filter(func(child): return child.name.begins_with("Platform"))
+	return get_tree().get_nodes_in_group("platform").filter(func(node): return is_ancestor_of(node))
+
+func _show_blocked(active: bool) -> void:
+	for node in get_tree().get_nodes_in_group("floor"):
+		if is_ancestor_of(node):
+			_set_highlight(node, 0.3 if active else 0.0, Color.RED)
 
 
-func _set_highlight(platform: Node, strength: float) -> void:
-	var nine_patch: NinePatchRect = platform.get_node_or_null("NinePatchRect")
-	if nine_patch and nine_patch.material:
-		nine_patch.material.set_shader_parameter("strength", strength)
+func _set_highlight(platform: Node, strength: float, color: Color = Color(0.1, 1.0, 0.2)) -> void:
+	for child in platform.get_children():
+		if child is NinePatchRect and child.material:
+			child.material = child.material.duplicate()
+			child.material.set_shader_parameter("blink_color", color)
+			child.material.set_shader_parameter("strength", strength)
 
 func _is_inside(platform: Node, polygon: PackedVector2Array) -> bool:
 	var collision_shape: CollisionShape2D = platform.get_node_or_null("CollisionShape2D")
@@ -80,9 +91,9 @@ func _on_lasso_closed() -> void:
 
 		selected_blocks[platform] = platform.global_position
 
-		var nine_patch: NinePatchRect = platform.get_node_or_null("NinePatchRect")
-		if nine_patch and nine_patch.material:
-			nine_patch.material = nine_patch.material.duplicate()
+		for child in platform.get_children():
+			if child is NinePatchRect and child.material:
+				child.material = child.material.duplicate()
 		_set_highlight(platform, 0.7)
 
 
@@ -123,7 +134,7 @@ func _take_selected() -> void:
 		if not block.is_in_group("spawned"):
 			SaveManager.mark_removed(str(get_path_to(block)))
 
-		remove_child(block)
+		block.get_parent().remove_child(block)
 		SaveManager.add_child(block)
 		_set_highlight(block, 0.0)
 
@@ -150,12 +161,6 @@ func _place_carried() -> void:
 
 	SaveManager.carried.clear()
 	SaveManager.save_game()
-
-func _on_spike_body_entered(_body: Node2D) -> void:
-	PauseHandler.enabled = false
-	restart_menu.visible = true
-	get_tree().paused = true
-
 
 func _on_flag_body_entered(_body: Node2D) -> void:
 	SaveManager.complete_level()

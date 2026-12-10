@@ -24,10 +24,16 @@ buses/default_bus_layout="uid://dbf7e35mbowas"
 PauseHandler="*uid://ddtcm3yw3w1ey"
 LoadSFX="*uid://bb77exrpjpjsy"
 SaveManager="*uid://dno67vymx8qjj"
+Music="*uid://d2h0rv823ixqi"
 
 [display]
 
 window/stretch/mode="canvas_items"
+
+[global_group]
+
+platform=""
+floor=""
 
 [input]
 

@@ -12,36 +12,130 @@ shader_parameter/strength = 0.0
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3yagm"]
 load_path = "res://.godot/imported/nature-paltformer-tileset-16x16.png-e734c943d464a018d7335aa1b5855e18.ctex"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qko81"]
-size = Vector2(46, 15)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ru3vl"]
+size = Vector2(14, 15)
 
-[node name="Platform" type="StaticBody2D" unique_id=1652075062 groups=["platform"]]
+[node name="Platform" type="StaticBody2D" unique_id=1652075062]
+scale = Vector2(2, 2)
 collision_mask = 0
 script = ExtResource("1_ru3vl")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=775824246]
+[node name="Block" type="NinePatchRect" parent="." unique_id=775824246]
 texture_filter = 1
 material = SubResource("ShaderMaterial_hhwt2")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -17.0
-offset_bottom = -1.0
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("CompressedTexture2D_3yagm")
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Platform" type="NinePatchRect" parent="." unique_id=42478904]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_hhwt2")
+custom_minimum_size = Vector2(0, 16)
+custom_maximum_size = Vector2(-1, 16)
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = SubResource("CompressedTexture2D_3yagm")
 region_rect = Rect2(48, 0, 48, 16)
 patch_margin_left = 16
 patch_margin_right = 16
-axis_stretch_horizontal = 1
+axis_stretch_horizontal = 2
 axis_stretch_vertical = 1
 
+[node name="Ground" type="NinePatchRect" parent="." unique_id=989980915]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_hhwt2")
+custom_minimum_size = Vector2(32, 32)
+offset_left = -56.0
+offset_top = -16.0
+offset_right = 56.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("CompressedTexture2D_3yagm")
+region_rect = Rect2(0, 0, 48.0003, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="SolidBlock" type="NinePatchRect" parent="." unique_id=1037398694]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_hhwt2")
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("CompressedTexture2D_3yagm")
+region_rect = Rect2(96, 48, 16, 16)
+
+[node name="SolidPlatform" type="NinePatchRect" parent="." unique_id=777210271]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_hhwt2")
+custom_minimum_size = Vector2(0, 16)
+custom_maximum_size = Vector2(-1, 16)
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("CompressedTexture2D_3yagm")
+region_rect = Rect2(0, 96, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 1
+
+[node name="SolidGround" type="NinePatchRect" parent="." unique_id=920990040]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_hhwt2")
+custom_minimum_size = Vector2(32, 32)
+offset_left = -56.0
+offset_top = -16.0
+offset_right = 56.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("CompressedTexture2D_3yagm")
+region_rect = Rect2(48, 32, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1770117241]
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_qko81")
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ru3vl")
+one_way_collision = true

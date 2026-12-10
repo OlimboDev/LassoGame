@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cdjjbj21uv8ts"]
+
+[ext_resource type="PackedScene" uid="uid://dkqxbudh17ine" path="res://levels/base_level.tscn" id="1_vosiq"]
+[ext_resource type="PackedScene" uid="uid://h1e4dfcb0kql" path="res://tileset/platform.tscn" id="2_hgv6m"]
+[ext_resource type="PackedScene" uid="uid://cwje7ifce2s2a" path="res://spike.tscn" id="3_5p57d"]
+
+[node name="BaseLevel" unique_id=1604495942 instance=ExtResource("1_vosiq")]
+
+[node name="Label" parent="CanvasLayer/MarginContainer" parent_id_path=PackedInt32Array(881057317) index="4" unique_id=1096316724]
+text = "Level 4: The Past"
+
+[node name="FloorLeft" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="0" unique_id=1652075062 groups=["floor"] instance=ExtResource("2_hgv6m")]
+position = Vector2(60, 664)
+height = 10
+width = 20
+
+[node name="FloorRight" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="1" unique_id=1957700116 groups=["floor"] instance=ExtResource("2_hgv6m")]
+position = Vector2(1092, 664)
+height = 10
+width = 20
+
+[node name="Spike" parent="Spikes" parent_id_path=PackedInt32Array(1188423249) index="0" unique_id=642374931 groups=["floor"] instance=ExtResource("3_5p57d")]
+position = Vector2(396, 628)
+spike_count = 10
+
+[node name="Flag" parent="." index="6" unique_id=1568892423]
+position = Vector2(1114, 475)
+
+[node name="Player" parent="." index="8" unique_id=1203384558]
+position = Vector2(76, 481)
+TUTORIAL_TEXT = "Press Q to grab objects from old levels"

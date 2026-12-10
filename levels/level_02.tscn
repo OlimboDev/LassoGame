@@ -1,211 +1,39 @@
 [gd_scene format=3 uid="uid://b7is8tdxf1v7d"]
 
 [ext_resource type="PackedScene" uid="uid://dkqxbudh17ine" path="res://levels/base_level.tscn" id="1_cwmx8"]
+[ext_resource type="PackedScene" uid="uid://cwje7ifce2s2a" path="res://spike.tscn" id="3_8yqd8"]
 [ext_resource type="PackedScene" uid="uid://h1e4dfcb0kql" path="res://tileset/platform.tscn" id="4_didps"]
-[ext_resource type="Texture2D" uid="uid://crj1slq7csgm0" path="res://tileset/nature-paltformer-tileset-16x16.png" id="4_liqpl"]
-[ext_resource type="Texture2D" uid="uid://blg61nxuircvb" path="res://images/16-bit-spike-Sheet.png" id="7_ddsyl"]
-[ext_resource type="AudioStream" uid="uid://b11r7dmd1y6q4" path="res://Audio/Music/Bread.mp3" id="9_gfkio"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_didps"]
-size = Vector2(3.5, 8.125)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gia0r"]
-size = Vector2(219, 60)
 
 [node name="BaseLevel" unique_id=1604495942 instance=ExtResource("1_cwmx8")]
 
 [node name="Label" parent="CanvasLayer/MarginContainer" parent_id_path=PackedInt32Array(881057317) index="4" unique_id=1096316724]
 text = "Level 2: Simple Jump"
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="1" unique_id=820029084]
-stream = ExtResource("9_gfkio")
-autoplay = true
-bus = &"Music"
-
-[node name="Spikes" type="Node" parent="." index="2" unique_id=823705914]
-
-[node name="Spike" type="Area2D" parent="Spikes" index="0" unique_id=1800210154]
-position = Vector2(456, 628)
-collision_layer = 4
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Spikes/Spike" index="0" unique_id=921514643]
-texture_filter = 1
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("7_ddsyl")
-hframes = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Spike" index="1" unique_id=1214527303]
-position = Vector2(0, 10)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_didps")
-
-[node name="Spike2" type="Area2D" parent="Spikes" index="1" unique_id=350051765]
-position = Vector2(496, 628)
-collision_layer = 4
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Spikes/Spike2" index="0" unique_id=531694856]
-texture_filter = 1
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("7_ddsyl")
-hframes = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Spike2" index="1" unique_id=367237006]
-position = Vector2(0, 10)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_didps")
-
-[node name="Spike3" type="Area2D" parent="Spikes" index="2" unique_id=1314791851]
-position = Vector2(536, 628)
-collision_layer = 4
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Spikes/Spike3" index="0" unique_id=1494332738]
-texture_filter = 1
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("7_ddsyl")
-hframes = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Spike3" index="1" unique_id=1041714853]
-position = Vector2(0, 10)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_didps")
-
-[node name="Spike4" type="Area2D" parent="Spikes" index="3" unique_id=452330731]
-position = Vector2(576, 628)
-collision_layer = 4
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Spikes/Spike4" index="0" unique_id=92377012]
-texture_filter = 1
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("7_ddsyl")
-hframes = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Spike4" index="1" unique_id=387000663]
-position = Vector2(0, 10)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_didps")
-
-[node name="Spike5" type="Area2D" parent="Spikes" index="4" unique_id=1394933834]
-position = Vector2(616, 628)
-collision_layer = 4
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Spikes/Spike5" index="0" unique_id=812117068]
-texture_filter = 1
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("7_ddsyl")
-hframes = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Spike5" index="1" unique_id=1450611391]
-position = Vector2(0, 10)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_didps")
-
-[node name="Spike6" type="Area2D" parent="Spikes" index="5" unique_id=811081006]
-position = Vector2(656, 628)
-collision_layer = 4
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Spikes/Spike6" index="0" unique_id=2047875983]
-texture_filter = 1
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("7_ddsyl")
-hframes = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Spike6" index="1" unique_id=642605575]
-position = Vector2(0, 10)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_didps")
-
-[node name="Spike7" type="Area2D" parent="Spikes" index="6" unique_id=1990319891]
-position = Vector2(696, 628)
-collision_layer = 4
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Spikes/Spike7" index="0" unique_id=1892142474]
-texture_filter = 1
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("7_ddsyl")
-hframes = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Spike7" index="1" unique_id=2016989588]
-position = Vector2(0, 10)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_didps")
-
-[node name="Platform" parent="." index="3" unique_id=1652075062 instance=ExtResource("4_didps")]
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="0" unique_id=1652075062 groups=["platform"] instance=ExtResource("4_didps")]
 position = Vector2(576, 520)
+width = 4
 
-[node name="Platform2" parent="." index="4" unique_id=799007054 instance=ExtResource("4_didps")]
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="1" unique_id=799007054 groups=["platform"] instance=ExtResource("4_didps")]
 position = Vector2(576, 384)
+width = 2
 
-[node name="Floor" type="StaticBody2D" parent="." index="5" unique_id=266521159]
-position = Vector2(400, 0)
-collision_mask = 0
+[node name="FloorLeft" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="0" unique_id=1710452027 groups=["floor"] instance=ExtResource("4_didps")]
+position = Vector2(60, 664)
+height = 10
+width = 20
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Floor" index="0" unique_id=787163003]
-texture_filter = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -560.0
-offset_top = 526.0
-offset_right = -260.0
-offset_bottom = 622.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2, 2)
-texture = ExtResource("4_liqpl")
-region_rect = Rect2(0, 0, 48, 48)
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 16
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-metadata/_edit_use_anchors_ = true
+[node name="FloorRight" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="1" unique_id=504107733 groups=["floor"] instance=ExtResource("4_didps")]
+position = Vector2(1092, 664)
+height = 10
+width = 20
 
-[node name="NinePatchRect2" type="NinePatchRect" parent="Floor" index="1" unique_id=599117819]
-texture_filter = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 312.0
-offset_top = 526.0
-offset_right = 612.0
-offset_bottom = 622.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2, 2)
-texture = ExtResource("4_liqpl")
-region_rect = Rect2(0, 0, 48, 48)
-patch_margin_left = 16
-patch_margin_top = 16
-patch_margin_right = 16
-patch_margin_bottom = 16
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-metadata/_edit_use_anchors_ = true
+[node name="Spike" parent="Spikes" parent_id_path=PackedInt32Array(1188423249) index="0" unique_id=642374931 groups=["floor"] instance=ExtResource("3_8yqd8")]
+position = Vector2(396, 628)
+spike_count = 10
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" index="2" unique_id=984984482]
-position = Vector2(-181, 588)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_gia0r")
+[node name="Flag" parent="." index="6" unique_id=1568892423]
+position = Vector2(1117, 474)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor" index="3" unique_id=1701069474]
-position = Vector2(533, 588)
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_gia0r")
-
-[node name="Flag" parent="." index="9" unique_id=1568892423]
-position = Vector2(1117, 512)
-
-[node name="Player" parent="." index="10" unique_id=1203384558]
+[node name="Player" parent="." index="8" unique_id=1203384558]
+position = Vector2(67, 481)
 TUTORIAL_TEXT = "SPACE to jump"

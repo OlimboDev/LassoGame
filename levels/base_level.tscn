@@ -9,6 +9,8 @@
 [ext_resource type="Theme" uid="uid://cek43ad06xar3" path="res://Theme.tres" id="6_maq6b"]
 [ext_resource type="Texture2D" uid="uid://bgqn88dew2k13" path="res://images/flag animation.png" id="8_0rg8l"]
 [ext_resource type="PackedScene" uid="uid://ctstlrk3qkxq2" path="res://Player.tscn" id="9_6w4ab"]
+[ext_resource type="AudioStream" uid="uid://b11r7dmd1y6q4" path="res://Audio/Music/Bread.mp3" id="10_n8wy4"]
+[ext_resource type="Script" uid="uid://bvmomqqjkhrbx" path="res://levels/spikes.gd" id="11_dx6c5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lpj00"]
 size = Vector2(1152, 200)
@@ -22,6 +24,7 @@ size = Vector2(19, 16.5625)
 [node name="BaseLevel" type="Node2D" unique_id=1604495942]
 process_mode = 1
 script = ExtResource("1_bo3yr")
+music = ExtResource("10_n8wy4")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1979047013]
 
@@ -58,8 +61,6 @@ theme = ExtResource("6_maq6b")
 theme_type_variation = &"GraphFrameTitleLabel"
 text = "Level X: _________"
 
-[node name="Lasso" parent="." unique_id=1754463048 instance=ExtResource("4_3o4py")]
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=323278221]
 anchor_mode = 0
 process_callback = 0
@@ -84,12 +85,21 @@ shape = SubResource("RectangleShape2D_maq6b")
 position = Vector2(1252, 324)
 shape = SubResource("RectangleShape2D_maq6b")
 
+[node name="Platforms" type="Node" parent="." unique_id=721995894]
+
+[node name="Floor" type="Node" parent="." unique_id=1756311548]
+
+[node name="Spikes" type="Node" parent="." unique_id=1188423249]
+script = ExtResource("11_dx6c5")
+
 [node name="Flag" type="Area2D" parent="." unique_id=1568892423]
 position = Vector2(1114, 513)
+scale = Vector2(2, 2)
 collision_layer = 0
 collision_mask = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Flag" unique_id=1390739728]
+z_index = 5
 texture_filter = 1
 scale = Vector2(0.60000014, 0.60000014)
 texture = ExtResource("8_0rg8l")
@@ -99,7 +109,10 @@ hframes = 5
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_6w4ab")
 
+[node name="Lasso" parent="." unique_id=1754463048 instance=ExtResource("4_3o4py")]
+
 [node name="Player" parent="." unique_id=1203384558 instance=ExtResource("9_6w4ab")]
+z_index = 10
 position = Vector2(76, 501)
 
 [connection signal="body_entered" from="Flag" to="." method="_on_flag_body_entered"]
