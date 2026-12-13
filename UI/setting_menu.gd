@@ -26,10 +26,12 @@ var enabled: bool = false
 
 var waiting_button: Button = null
 
+var pause_was_enabled: bool = false
 
 func _ready() -> void:
 	_load_settings()
 	_preload_settings()
+	_refresh_keybind_buttons()
 
 	music_slider.value_changed.connect(_on_music_slider_value_changed)
 	SFX_Slider.value_changed.connect(_on_SFX_slider_value_changed)
@@ -95,9 +97,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		if action != "":
 			InputMap.action_erase_events(action)
 			InputMap.action_add_event(action, event)
-			waiting_button.text = event.as_text().to_upper()
+			waiting_button.text = _key_to_text(event)
 		waiting_button = null
 		get_viewport().set_input_as_handled()
+
+func _refresh_keybind_buttons() -> void:
+	for button: Button in find_children("*", "Button", true, false):
+		if not button.has_meta("action"):
+			continue
+		for event: InputEvent in InputMap.action_get_events(button.get_meta("action")):
+			if event is InputEventKey:
+				button.text = _key_to_text(event)
+				break
+
+
+func _key_to_text(event: InputEventKey) -> String:
+	var keycode: Key = event.keycode
+	if keycode == KEY_NONE:
+		keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
+	return OS.get_keycode_string(keycode).to_upper()
+
 
 func _on_music_slider_value_changed(value: float) -> void:
 	_set_bus_volume("Music", value)
@@ -160,16 +179,18 @@ func _apply_resolution() -> void:
 	DisplayServer.window_set_position(screen_position + (screen_size - windowed_size) / 2)
 
 func _on_visibility_changed() -> void:
-	if not is_node_ready():
+	if not is_node_ready() or visible == enabled:
 		return
-	if not enabled:
+	enabled = visible
+
+	if visible:
+		_refresh_keybind_buttons()
 		LoadSFX.open_menu()
+		pause_was_enabled = PauseHandler.enabled
 		PauseHandler.enabled = true
-		enabled = true
 	else:
 		LoadSFX.close_menu()
-		PauseHandler.enabled = false
-		enabled = false
+		PauseHandler.enabled = pause_was_enabled
 
 func _on_keybind_button_pressed(path: NodePath) -> void:
 	var keybind_button: Button = get_node(path)

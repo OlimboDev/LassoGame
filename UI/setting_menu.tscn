@@ -242,7 +242,7 @@ text = "Movement"
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container" unique_id=1422184650]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("1_3iptn")
@@ -261,7 +261,7 @@ metadata/action = "moveLeft"
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container2" unique_id=2111099650]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("1_3iptn")
@@ -280,7 +280,7 @@ metadata/action = "moveRight"
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container3" unique_id=1761510618]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("1_3iptn")
@@ -296,10 +296,11 @@ text = "Space"
 metadata/action = "jump"
 
 [node name="Container4" type="HBoxContainer" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer" unique_id=1986586232]
+visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container4" unique_id=1159710199]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("1_3iptn")
@@ -329,11 +330,11 @@ text = "Lasso"
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container5" unique_id=182876195]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("1_3iptn")
-text = "Copy"
+text = "Toggle"
 vertical_alignment = 1
 
 [node name="KeybindButton" type="Button" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container5" unique_id=216099675]
@@ -341,18 +342,18 @@ custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
 theme = ExtResource("1_3iptn")
 theme_type_variation = &"SettingButton"
-text = "C"
-metadata/action = "copy"
+text = "E"
+metadata/action = "lassoToggle"
 
 [node name="Container6" type="HBoxContainer" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer" unique_id=1772175119]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container6" unique_id=1985769244]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("1_3iptn")
-text = "Cancel"
+text = "Change Level"
 vertical_alignment = 1
 
 [node name="KeybindButton" type="Button" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container6" unique_id=913635658]
@@ -360,18 +361,18 @@ custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
 theme = ExtResource("1_3iptn")
 theme_type_variation = &"SettingButton"
-text = "X"
-metadata/action = "cancel"
+text = "Q"
+metadata/action = "level_select"
 
 [node name="Container7" type="HBoxContainer" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer" unique_id=639729132]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container7" unique_id=1523620419]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("1_3iptn")
-text = "Paste"
+text = "Cancel"
 vertical_alignment = 1
 
 [node name="KeybindButton" type="Button" parent="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer/Keybinds/VBoxContainer/Container7" unique_id=687590422]
@@ -379,8 +380,8 @@ custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
 theme = ExtResource("1_3iptn")
 theme_type_variation = &"SettingButton"
-text = "Enter"
-metadata/action = "paste"
+text = "X"
+metadata/action = "cancel"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="tab_changed" from="MarginContainer/Panel/MarginContainer/VBoxContainer/TabContainer" to="." method="_on_tab_container_tab_changed"]

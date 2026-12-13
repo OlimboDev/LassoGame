@@ -13,11 +13,10 @@ position = Vector2(576, 606)
 height = 5
 width = 50
 solid = true
-brick = null
 
-[node name="Flag" parent="." index="6" unique_id=1568892423]
+[node name="Flag" parent="." index="11" unique_id=1568892423]
 position = Vector2(1117, 495)
 
-[node name="Player" parent="." index="8" unique_id=1203384558]
+[node name="Player" parent="." index="13" unique_id=1203384558]
 position = Vector2(76, 503)
-TUTORIAL_TEXT = "A/D to walk"
+TUTORIAL_TEXT = "[moveLeft]/[moveRight] to walk"

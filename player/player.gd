@@ -16,7 +16,22 @@ var SPEED: float = WALK_SPEED
 
 func _physics_process(_delta: float) -> void:
 	if TUTORIAL_TEXT != "" && not SaveManager.is_current_level_completed():
-		label.text = TUTORIAL_TEXT
+		label.text = _format_tutorial_text(TUTORIAL_TEXT)
 	if SaveManager.lasso_on:
 		velocity = Vector2.ZERO
 	move_and_slide()
+
+
+func _format_tutorial_text(text: String) -> String:
+	for action: StringName in InputMap.get_actions():
+		var placeholder: String = "[%s]" % action
+		if not text.contains(placeholder):
+			continue
+		for event: InputEvent in InputMap.action_get_events(action):
+			if event is InputEventKey:
+				var keycode: Key = event.keycode
+				if keycode == KEY_NONE:
+					keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
+				text = text.replace(placeholder, OS.get_keycode_string(keycode).to_upper())
+				break
+	return text
