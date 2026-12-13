@@ -6,7 +6,6 @@ var state_machine: StateMachine
 var sprite: AnimatedSprite2D
 var direction : float
 
-
 func enter() -> void:
 	pass
 
@@ -25,7 +24,10 @@ func handle_input(_event: InputEvent) -> void:
 func move_horizontal(delta: float) -> void:
 	direction = Input.get_axis("moveLeft", "moveRight")
 	if direction != 0:
-		player.velocity.x = direction * player.SPEED
+		var rate: float = player.ACCELERATION
+		if direction * player.velocity.x < 0:
+			rate = player.DECELERATION
+		player.velocity.x = move_toward(player.velocity.x, direction * player.SPEED, rate * delta)
 		sprite.flip_h = direction < 0
 	else:
 		player.velocity.x = move_toward(player.velocity.x, 0, player.DECELERATION * delta)
