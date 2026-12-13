@@ -2,11 +2,15 @@ extends Control
 
 @onready var setting_menu: Control = $SettingMenu
 @onready var continue_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ContinueButton
+@export var music: AudioStream
 
 
 func _ready() -> void:
+	
 	SaveManager.cancel_visit()
 	continue_button.visible = SaveManager.has_save()
+	Music.play_music(music)
+	Music.slow_music(false)
 
 
 func _on_quit_button_pressed() -> void:

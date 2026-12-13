@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b1sf254ty7ip4"]
+
+[ext_resource type="PackedScene" uid="uid://dkqxbudh17ine" path="res://levels/base_level.tscn" id="1_a1lxs"]
+[ext_resource type="PackedScene" uid="uid://h1e4dfcb0kql" path="res://tileset/platform.tscn" id="2_kxsx4"]
+[ext_resource type="Theme" uid="uid://cek43ad06xar3" path="res://Theme.tres" id="2_v8g0a"]
+[ext_resource type="Script" uid="uid://dro16tv88341i" path="res://levels/count_completion.gd" id="3_wfv53"]
+[ext_resource type="PackedScene" uid="uid://b08p5pw8xbr0r" path="res://UI/level_select_button.tscn" id="4_v8g0a"]
+
+[node name="BaseLevel" unique_id=1604495942 instance=ExtResource("1_a1lxs")]
+
+[node name="Completion Label" type="Label" parent="CanvasLayer/MarginContainer" parent_id_path=PackedInt32Array(881057317) index="0" unique_id=245672318]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_v8g0a")
+theme_type_variation = &"GraphFrameTitleLabel"
+text = "Thank you for playing the demo of the game.
+I realise i need to add more interesting types of blocks for the eventual game.
+Didn't have time for that tho sadly :(
+Hope you still enjoyed the concept!
+1/8             2/8
+% completed"
+horizontal_alignment = 1
+script = ExtResource("3_wfv53")
+
+[node name="victory_menu" parent="CanvasLayer/MarginContainer" parent_id_path=PackedInt32Array(881057317) index="2" unique_id=921615234]
+last_level = true
+
+[node name="Label" parent="CanvasLayer/MarginContainer" parent_id_path=PackedInt32Array(881057317) index="5" unique_id=1096316724]
+text = "Level 8: Ending"
+
+[node name="Platform" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="0" unique_id=1652075062 groups=["floor"] instance=ExtResource("2_kxsx4")]
+position = Vector2(576, 606)
+height = 5
+width = 50
+solid = true
+
+[node name="Flag" parent="." index="11" unique_id=1568892423]
+position = Vector2(1117, 495)
+
+[node name="Player" parent="." index="13" unique_id=1203384558]
+position = Vector2(76, 503)
+
+[node name="LevelSelectButton" parent="." index="14" unique_id=582494931 instance=ExtResource("4_v8g0a")]
+offset_left = 427.0
+offset_top = 312.0
+offset_right = 577.0
+offset_bottom = 462.0
+scale = Vector2(0.5, 0.5)
+state = 1
+star_only = true
+
+[node name="LevelSelectButton2" parent="." index="15" unique_id=408564631 instance=ExtResource("4_v8g0a")]
+offset_left = 534.0
+offset_top = 312.0
+offset_right = 684.0
+offset_bottom = 462.0
+scale = Vector2(0.5, 0.5)
+state = 2
+star_only = true

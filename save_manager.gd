@@ -21,6 +21,7 @@ var max_level: int = 1
 
 var lasso_on: bool = false
 var carried: Array = []
+var swap_out: Array = []
 
 var home_level: String = ""
 var home_player_pos: Vector2 = Vector2.ZERO
@@ -76,6 +77,48 @@ func _without_level(list: Array, level_id: int) -> Array:
 func visiting() -> bool:
 	return home_level != ""
 
+func swapping() -> bool:
+	return visiting() and not swap_out.is_empty()
+
+func finish_swap(level: Node, target: Vector2) -> void:
+	var entry: Dictionary = levels.get(home_level, {})
+	var removed: Array = entry.get("removed", [])
+	var objects: Dictionary = entry.get("objects", {})
+	var spawned: Array = entry.get("spawned", [])
+
+	for item in swap_out:
+		var block_data: Array = item["data"]
+
+		if item["path"] != "":
+			removed.append(item["path"])
+			objects.erase(item["path"])
+		else:
+			_erase_spawned(spawned, block_data)
+
+		var new_data: Array = block_data.duplicate()
+		var new_position: Vector2 = target + item["offset"]
+		new_data[SPAWNED_X] = new_position.x
+		new_data[SPAWNED_Y] = new_position.y
+		_create_block(level, new_data)
+
+	entry["removed"] = removed
+	entry["objects"] = objects
+	entry["spawned"] = spawned
+	levels[home_level] = entry
+
+	swap_out.clear()
+	mark_recomplete(home_level_number())
+	refresh_spawned()
+
+func _erase_spawned(spawned: Array, block_data: Array) -> void:
+	var old_position := Vector2(block_data[SPAWNED_X], block_data[SPAWNED_Y])
+	for index in spawned.size():
+		var other: Array = spawned[index]
+		var other_position := Vector2(other[SPAWNED_X], other[SPAWNED_Y])
+		if other[SPAWNED_SCENE_PATH] == block_data[SPAWNED_SCENE_PATH] and other_position.is_equal_approx(old_position):
+			spawned.remove_at(index)
+			return
+
 func home_level_number() -> int:
 	return home_level.get_file().to_int()
 
@@ -100,6 +143,7 @@ func return_home() -> void:
 
 func cancel_visit() -> void:
 	home_level = ""
+	swap_out.clear()
 	restore_player_pos = false
 	if carried.is_empty():
 		lasso_on = false
@@ -248,22 +292,22 @@ func _delete_removed_objects(level: Node, saved: Dictionary) -> void:
 
 func _create_spawned_blocks(level: Node, saved: Dictionary) -> void:
 	for block_data in saved.get("spawned", []):
-		if block_data.size() < SPAWNED_BASIC_SIZE:
-			continue
+		if block_data.size() >= SPAWNED_BASIC_SIZE:
+			_create_block(level, block_data)
 
-		var block: Node2D = load(block_data[SPAWNED_SCENE_PATH]).instantiate()
-		block.add_to_group("spawned")
-		block.add_to_group("platform")
-		
-		block.set("width", int(block_data[SPAWNED_WIDTH]))
-		block.set("height", int(block_data[SPAWNED_HEIGHT]))
-		
-		if block_data.size() >= SPAWNED_FULL_SIZE:
-			block.set_meta("origin", block_data[SPAWNED_ORIGIN_LEVEL])
-			block.set_meta("origin_name", block_data[SPAWNED_ORIGIN_NODE])
-		block.add_to_group("spawned")
-		level.add_child(block, true)
-		block.global_position = Vector2(block_data[SPAWNED_X], block_data[SPAWNED_Y])
+func _create_block(level: Node, block_data: Array) -> void:
+	var block: Node2D = load(block_data[SPAWNED_SCENE_PATH]).instantiate()
+	block.add_to_group("spawned")
+	block.add_to_group("platform")
+
+	block.set("width", int(block_data[SPAWNED_WIDTH]))
+	block.set("height", int(block_data[SPAWNED_HEIGHT]))
+
+	if block_data.size() >= SPAWNED_FULL_SIZE:
+		block.set_meta("origin", block_data[SPAWNED_ORIGIN_LEVEL])
+		block.set_meta("origin_name", block_data[SPAWNED_ORIGIN_NODE])
+	level.add_child(block, true)
+	block.global_position = Vector2(block_data[SPAWNED_X], block_data[SPAWNED_Y])
 
 func play_level(level_id: int) -> void:
 	var path: String = "res://levels/level_%02d.tscn" % level_id
@@ -277,6 +321,7 @@ func new_game() -> void:
 	for item in carried:
 		item["block"].queue_free()
 	carried.clear()
+	swap_out.clear()
 	lasso_on = false
 	home_level = ""
 	restore_player_pos = false
@@ -286,3 +331,14 @@ func new_game() -> void:
 	recomplete.clear()
 	last_level = ""
 	play_level(1)
+
+func count_state(state: int) -> int:
+	var count: int = 0
+	var level_id: int = 1
+
+	while ResourceLoader.exists("res://levels/level_%02d.tscn" % level_id):
+		if level_state(level_id) == state:
+			count += 1
+		level_id += 1
+
+	return count

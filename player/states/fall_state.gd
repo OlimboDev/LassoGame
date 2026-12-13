@@ -1,6 +1,7 @@
 extends AirState
 
 func enter() -> void:
+	super.enter()
 	if sprite:
 		sprite.play("fall")
 

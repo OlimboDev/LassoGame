@@ -4,6 +4,16 @@
 [ext_resource type="AudioStream" uid="uid://dqpio3v0gdpwg" path="res://Audio/SFX/Menu_Open_02.wav" id="1_uj08r"]
 [ext_resource type="AudioStream" uid="uid://da3vfinqyrsgr" path="res://Audio/SFX/Menu_Close_02.wav" id="2_aar8p"]
 [ext_resource type="AudioStream" uid="uid://df08h1ogoy10e" path="res://Audio/SFX/Pause_04.wav" id="4_fkjd1"]
+[ext_resource type="AudioStream" uid="uid://cnfhlyggfd1l1" path="res://Audio/SFX/03_Step_grass_03.wav" id="5_u5wys"]
+[ext_resource type="AudioStream" uid="uid://d1vml1cdeix4w" path="res://Audio/SFX/08_Step_rock_02.wav" id="6_mgk0s"]
+[ext_resource type="AudioStream" uid="uid://btkyo10u3ibbf" path="res://Audio/SFX/30_Jump_03.wav" id="7_mgk0s"]
+[ext_resource type="AudioStream" uid="uid://dpp6sh4pq4ba0" path="res://Audio/SFX/45_Landing_01.wav" id="8_qhbjx"]
+[ext_resource type="AudioStream" uid="uid://cqcwulmpcy0k1" path="res://Audio/SFX/Clicked_In_01.wav" id="9_rfj2p"]
+[ext_resource type="AudioStream" uid="uid://cml1chn2oweuy" path="res://Audio/SFX/Clicked_Out_01.wav" id="10_o1pnu"]
+[ext_resource type="AudioStream" uid="uid://qi4jolis1osm" path="res://Audio/SFX/LassoToolLooping.wav" id="11_05x37"]
+[ext_resource type="AudioStream" uid="uid://f0k8ccinkov1" path="res://Audio/SFX/Lock_05.wav" id="12_mmaul"]
+[ext_resource type="AudioStream" uid="uid://bmen1ytd7k5g4" path="res://Audio/SFX/Failure_06.wav" id="13_gbmvj"]
+[ext_resource type="AudioStream" uid="uid://bmyrb8v8t68mn" path="res://Audio/SFX/Success_02.wav" id="14_uw0cc"]
 
 [node name="loadSFX" type="Node" unique_id=705612420]
 process_mode = 3
@@ -19,4 +29,47 @@ bus = &"SFX"
 
 [node name="SwitchTab" type="AudioStreamPlayer" parent="." unique_id=1957124905]
 stream = ExtResource("4_fkjd1")
+bus = &"SFX"
+
+[node name="WalkGrass" type="AudioStreamPlayer" parent="." unique_id=763398732]
+stream = ExtResource("5_u5wys")
+pitch_scale = 3.0
+bus = &"SFX"
+
+[node name="WalkBrick" type="AudioStreamPlayer" parent="." unique_id=1574586727]
+stream = ExtResource("6_mgk0s")
+bus = &"SFX"
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=904480414]
+stream = ExtResource("7_mgk0s")
+bus = &"SFX"
+
+[node name="Landing" type="AudioStreamPlayer" parent="." unique_id=540325693]
+stream = ExtResource("8_qhbjx")
+bus = &"SFX"
+
+[node name="OpenLasso" type="AudioStreamPlayer" parent="." unique_id=202977187]
+stream = ExtResource("9_rfj2p")
+bus = &"SFX"
+
+[node name="CloseLasso" type="AudioStreamPlayer" parent="." unique_id=1779793016]
+stream = ExtResource("10_o1pnu")
+bus = &"SFX"
+
+[node name="DrawLasso" type="AudioStreamPlayer" parent="." unique_id=628634048]
+stream = ExtResource("11_05x37")
+volume_db = -5.0
+pitch_scale = 0.75
+bus = &"SFX"
+
+[node name="LassoClose" type="AudioStreamPlayer" parent="." unique_id=825649537]
+stream = ExtResource("12_mmaul")
+bus = &"SFX"
+
+[node name="Death" type="AudioStreamPlayer" parent="." unique_id=1251355823]
+stream = ExtResource("13_gbmvj")
+bus = &"SFX"
+
+[node name="Victory" type="AudioStreamPlayer" parent="." unique_id=1824725979]
+stream = ExtResource("14_uw0cc")
 bus = &"SFX"

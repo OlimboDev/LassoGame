@@ -32,17 +32,25 @@ func _process(_delta: float) -> void:
 		return
 
 	if Input.is_action_just_pressed("cancel"):
-		_reset()
-		loop_deleted.emit()
-		#SaveManager.lasso_on = false
-	elif selected and Input.is_action_just_pressed("paste"):
-		_reset()
-		loop_accepted.emit()
-		#SaveManager.lasso_on = false
-	elif selected:
+		_exit_lasso()
+		if SaveManager.visiting():
+			SaveManager.return_home()
+		return
+
+	if SaveManager.swapping():
+		return
+
+	if selected:
 		_drag_loop()
 	else:
 		_draw_loop()
+
+func _confirm() -> void:
+	var was_visiting: bool = SaveManager.visiting()
+	_reset()
+	loop_accepted.emit()
+	if not was_visiting:
+		_exit_lasso()
 
 func get_polygon() -> PackedVector2Array:
 	return current_line.global_transform * current_line.points
@@ -55,6 +63,13 @@ func _toggle_lasso() -> void:
 		loop_deleted.emit()
 
 
+func _exit_lasso() -> void:
+	SaveManager.lasso_on = false
+	visible = false
+	_reset()
+	loop_deleted.emit()
+
+
 func _reset() -> void:
 	current_line.clear_points()
 	selected = false
@@ -63,6 +78,7 @@ func _reset() -> void:
 
 func _draw_loop() -> void:
 	if Input.is_action_just_pressed("mouseClick"):
+		LoadSFX.draw_lasso_start()
 		current_line.clear_points()
 		current_line.default_color = Color.WHITE
 
@@ -77,9 +93,13 @@ func _draw_loop() -> void:
 			current_line.add_point(mouse_position)
 
 	elif Input.is_action_just_released("mouseClick") and current_line.get_point_count() > 2:
+		LoadSFX.draw_lasso_stop()
+		LoadSFX.lasso_close()
 		selected = true
-		current_line.default_color = Color.BLUE
+		current_line.default_color = Color.GREEN
 		loop_closed.emit()
+		if SaveManager.visiting() and selected:
+			_confirm()
 
 func _drag_loop() -> void:
 	var mouse_position: Vector2 = get_global_mouse_position()
@@ -88,11 +108,19 @@ func _drag_loop() -> void:
 		previous_mouse_position = mouse_position
 		dragging = Geometry2D.is_point_in_polygon(mouse_position, get_polygon())
 
-	if Input.is_action_just_released("mouseClick"):
-		dragging = false
+	if Input.is_action_just_released("mouseClick") and dragging:
+		_confirm()
+		return
 
 	if dragging:
 		var offset: Vector2 = mouse_position - previous_mouse_position
 		global_position += offset
 		previous_mouse_position = mouse_position
 		loop_moved.emit(offset)
+
+func reset_loop() -> void:
+	current_line.default_color = Color.RED
+	selected = false
+	await get_tree().create_timer(0.1).timeout
+	if current_line.default_color == Color.RED:
+		_reset()

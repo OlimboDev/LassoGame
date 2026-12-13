@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhv72qn2v6qhf"
-path="res://.godot/imported/ezgif-47a2334abfcf5af4.png-d2c687d62dad6a22bf2fea5a2913b6d6.ctex"
+uid="uid://bdddgk416mgr3"
+path="res://.godot/imported/2.png-35d3be28df45a241c2c2b429479ec2d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/ezgif-47a2334abfcf5af4.png"
-dest_files=["res://.godot/imported/ezgif-47a2334abfcf5af4.png-d2c687d62dad6a22bf2fea5a2913b6d6.ctex"]
+source_file="res://tileset/2.png"
+dest_files=["res://.godot/imported/2.png-35d3be28df45a241c2c2b429479ec2d6.ctex"]
 
 [params]
 

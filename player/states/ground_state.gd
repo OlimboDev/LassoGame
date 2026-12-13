@@ -8,7 +8,7 @@ func physics_update(delta: float) -> void:
 	move_horizontal(delta)
 
 	if not player.is_on_floor():
-		player.coyote_timer.start(player.COYOTE_TIME)
+		player.coyote_timer.start()
 		state_machine.change_state(state_machine.fall_state)
 		return
 		

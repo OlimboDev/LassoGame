@@ -4,6 +4,8 @@ func enter() -> void:
 	player.SPEED = player.WALK_SPEED
 	if sprite:
 		sprite.play("walk")
+		sprite.speed_scale = 3.0
+	LoadSFX.grass_walk_start()
 
 func physics_update(delta: float) -> void:
 	super.physics_update(delta)

@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://41cjvryiwequ"]
+
+[ext_resource type="PackedScene" uid="uid://dkqxbudh17ine" path="res://levels/base_level.tscn" id="1_niyci"]
+[ext_resource type="PackedScene" uid="uid://h1e4dfcb0kql" path="res://tileset/platform.tscn" id="2_gtia1"]
+
+[node name="BaseLevel" unique_id=1604495942 instance=ExtResource("1_niyci")]
+
+[node name="Label" parent="CanvasLayer/MarginContainer" parent_id_path=PackedInt32Array(881057317) index="4" unique_id=1096316724]
+text = "Level 7: Maze"
+
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="0" unique_id=1652075062 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(785, 483)
+height = 2
+width = 30
+solid = true
+brick = true
+
+[node name="Platform6" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="1" unique_id=803344026 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(274, 483)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform11" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="2" unique_id=334328714 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(852, 359)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform14" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="3" unique_id=578993242 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(1061, 235)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform12" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="4" unique_id=2016106290 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(643, 297)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform24" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="5" unique_id=983307343 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(879, 141)
+height = 4
+width = 2
+solid = true
+brick = true
+
+[node name="Platform13" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="6" unique_id=2106477168 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(562, 111)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform15" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="7" unique_id=2047488468 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(360, 297)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform16" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="8" unique_id=414221910 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(334, 173)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform10" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="9" unique_id=787633107 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(1104, 359)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform7" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="10" unique_id=191197293 groups=["platform"] instance=ExtResource("2_gtia1")]
+position = Vector2(472, 359)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform22" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="11" unique_id=1695675038 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(987, 297)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform19" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="12" unique_id=1277600110 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(643, 421)
+height = 2
+width = 2
+solid = true
+brick = true
+
+[node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="13" unique_id=742827448 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(-236, 483)
+height = 2
+width = 30
+solid = true
+brick = true
+
+[node name="Platform5" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="14" unique_id=1535492122 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(-38, 359)
+height = 2
+width = 30
+solid = true
+brick = true
+
+[node name="Platform8" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="15" unique_id=488754898 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(662, 359)
+height = 2
+width = 10
+solid = true
+brick = true
+
+[node name="Platform9" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="16" unique_id=575164474 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(371, 111)
+height = 2
+width = 10
+solid = true
+brick = true
+
+[node name="Platform20" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="17" unique_id=132344584 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(978, 359)
+height = 2
+width = 6
+solid = true
+brick = true
+
+[node name="Platform25" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="18" unique_id=1168631801 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(662, 235)
+height = 2
+width = 23
+solid = true
+brick = true
+
+[node name="Platform26" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="19" unique_id=1977683964 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(1299, 235)
+height = 2
+width = 13
+solid = true
+brick = true
+
+[node name="Platform21" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="20" unique_id=675153410 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(1231, 359)
+height = 2
+width = 6
+solid = true
+brick = true
+
+[node name="Platform18" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="21" unique_id=1184926867 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(1010, 49)
+height = 2
+width = 30
+solid = true
+brick = true
+
+[node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="22" unique_id=796838560 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(532, 561)
+height = 3
+width = 2
+solid = true
+brick = true
+
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="23" unique_id=136606948 groups=["floor"] instance=ExtResource("2_gtia1")]
+position = Vector2(-11, 639)
+height = 2
+width = 36
+solid = true
+brick = true
+
+[node name="Flag" parent="." index="11" unique_id=1568892423]
+position = Vector2(494, 49)
+
+[node name="Player" parent="." index="13" unique_id=1203384558]
+position = Vector2(50, 563)

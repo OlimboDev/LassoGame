@@ -1,6 +1,11 @@
 extends Control
 
+@export var last_level: bool = false
+@onready var next_button: Button = $PanelContainer/MarginContainer/VBoxContainer/NextButton
+
 func _ready() -> void:
+	if last_level:
+		next_button.visible = false
 	hide()
 
 

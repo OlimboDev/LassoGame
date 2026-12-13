@@ -4,7 +4,6 @@ extends CharacterBody2D
 @export var WALK_SPEED: float = 300.0
 @export var DECELERATION: float = 2000.0
 
-@export var COYOTE_TIME: float = 0.2
 @export var SPRINT_SPEED: float = WALK_SPEED * 2
 
 @export_multiline var TUTORIAL_TEXT: String

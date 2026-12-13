@@ -18,6 +18,12 @@ extends StaticBody2D
 		if is_node_ready():
 			_apply_size()
 
+@export var brick: bool = false:
+	set(value):
+		brick = value
+		if is_node_ready():
+			_apply_size()
+
 @onready var shape_node: CollisionShape2D = $CollisionShape2D
 
 @onready var semi_block: NinePatchRect = $Block
@@ -35,9 +41,9 @@ func _apply_size() -> void:
 	for nine_patch in [semi_block, semi_platform, semi_ground, solid_block, solid_platform, solid_ground]:
 		nine_patch.visible = false
 		
-	var block: NinePatchRect = solid_block if solid else semi_block
-	var platform: NinePatchRect = solid_platform if solid else semi_platform
-	var ground: NinePatchRect = solid_ground if solid else semi_ground
+	var block: NinePatchRect = solid_block if brick else semi_block
+	var platform: NinePatchRect = solid_platform if brick else semi_platform
+	var ground: NinePatchRect = solid_ground if brick else semi_ground
 	var size: Vector2 = Vector2(width * 16, height * 16)
 
 	if height >= 2 and width >= 2:

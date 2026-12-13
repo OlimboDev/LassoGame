@@ -12,20 +12,26 @@ text = "Level 2: Simple Jump"
 [node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="0" unique_id=1652075062 groups=["platform"] instance=ExtResource("4_didps")]
 position = Vector2(576, 520)
 width = 4
+brick = null
 
 [node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="1" unique_id=799007054 groups=["platform"] instance=ExtResource("4_didps")]
 position = Vector2(576, 384)
 width = 2
+brick = null
 
 [node name="FloorLeft" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="0" unique_id=1710452027 groups=["floor"] instance=ExtResource("4_didps")]
 position = Vector2(60, 664)
 height = 10
 width = 20
+solid = true
+brick = null
 
 [node name="FloorRight" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="1" unique_id=504107733 groups=["floor"] instance=ExtResource("4_didps")]
 position = Vector2(1092, 664)
 height = 10
 width = 20
+solid = true
+brick = null
 
 [node name="Spike" parent="Spikes" parent_id_path=PackedInt32Array(1188423249) index="0" unique_id=642374931 groups=["floor"] instance=ExtResource("3_8yqd8")]
 position = Vector2(396, 628)

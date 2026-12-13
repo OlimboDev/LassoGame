@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cj6ar77did3p8"]
+
+[ext_resource type="PackedScene" uid="uid://dkqxbudh17ine" path="res://levels/base_level.tscn" id="1_07l6b"]
+[ext_resource type="PackedScene" uid="uid://h1e4dfcb0kql" path="res://tileset/platform.tscn" id="2_ecwps"]
+[ext_resource type="PackedScene" uid="uid://cwje7ifce2s2a" path="res://spike.tscn" id="3_7d3dm"]
+
+[node name="BaseLevel" unique_id=1604495942 instance=ExtResource("1_07l6b")]
+
+[node name="Label" parent="CanvasLayer/MarginContainer" parent_id_path=PackedInt32Array(881057317) index="4" unique_id=1096316724]
+text = "Level 5: Big gap"
+
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="0" unique_id=435709730 groups=["platform"] instance=ExtResource("2_ecwps")]
+position = Vector2(575, 516)
+
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="1" unique_id=1652075062 groups=["platform"] instance=ExtResource("2_ecwps")]
+position = Vector2(954, 370)
+
+[node name="Platform5" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="2" unique_id=581799132 groups=["platform"] instance=ExtResource("2_ecwps")]
+position = Vector2(954, 430)
+
+[node name="Platform6" parent="Platforms" parent_id_path=PackedInt32Array(721995894) index="3" unique_id=1981876499 groups=["platform"] instance=ExtResource("2_ecwps")]
+position = Vector2(954, 490)
+
+[node name="FloorLeft" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="0" unique_id=1331577580 groups=["floor"] instance=ExtResource("2_ecwps")]
+position = Vector2(-60, 664)
+height = 10
+width = 20
+solid = true
+
+[node name="FloorRight" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="1" unique_id=1957700116 groups=["floor"] instance=ExtResource("2_ecwps")]
+position = Vector2(1212, 664)
+height = 10
+width = 20
+solid = true
+
+[node name="Platform4" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="2" unique_id=1467822881 groups=["floor"] instance=ExtResource("2_ecwps")]
+position = Vector2(1152, 315)
+width = 8
+
+[node name="Spike" parent="Spikes" parent_id_path=PackedInt32Array(1188423249) index="0" unique_id=642374931 groups=["platform"] instance=ExtResource("3_7d3dm")]
+position = Vector2(276, 628)
+spike_count = 16
+
+[node name="Flag" parent="." index="11" unique_id=1568892423]
+position = Vector2(1114, 269)
+
+[node name="Player" parent="." index="13" unique_id=1203384558]
+position = Vector2(76, 481)
+TUTORIAL_TEXT = "You can swap objects
+by selecting a object 
+before going to an older level"

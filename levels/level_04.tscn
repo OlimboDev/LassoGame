@@ -13,19 +13,22 @@ text = "Level 4: The Past"
 position = Vector2(60, 664)
 height = 10
 width = 20
+solid = true
 
 [node name="FloorRight" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="1" unique_id=1957700116 groups=["floor"] instance=ExtResource("2_hgv6m")]
 position = Vector2(1092, 664)
 height = 10
 width = 20
+solid = true
 
 [node name="Spike" parent="Spikes" parent_id_path=PackedInt32Array(1188423249) index="0" unique_id=642374931 groups=["floor"] instance=ExtResource("3_5p57d")]
 position = Vector2(396, 628)
 spike_count = 10
 
-[node name="Flag" parent="." index="6" unique_id=1568892423]
+[node name="Flag" parent="." index="11" unique_id=1568892423]
 position = Vector2(1114, 475)
 
-[node name="Player" parent="." index="8" unique_id=1203384558]
+[node name="Player" parent="." index="13" unique_id=1203384558]
 position = Vector2(76, 481)
-TUTORIAL_TEXT = "Press Q to grab objects from old levels"
+TUTORIAL_TEXT = "While in Lasso mode (E)
+Press Q to grab objects from old levels"

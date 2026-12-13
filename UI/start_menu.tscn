@@ -18,6 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ia0g5")
+music = ExtResource("6_rcgl7")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1731237529]
 layout_mode = 1
@@ -112,11 +113,6 @@ text = "Quit"
 [node name="SettingMenu" parent="." unique_id=340407111 instance=ExtResource("3_f14c5")]
 visible = false
 layout_mode = 1
-
-[node name="DesertMusicInstrumentalArabicMiddleEasternNoCopyrightRoyaltyFreeMusic" type="AudioStreamPlayer" parent="." unique_id=22067196]
-stream = ExtResource("6_rcgl7")
-autoplay = true
-bus = &"Music"
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

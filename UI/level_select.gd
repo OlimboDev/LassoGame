@@ -9,6 +9,7 @@ extends Control
 var is_reset_mode: bool = false
 
 func _ready() -> void:
+	LoadSFX.stop_all_loops()
 	get_tree().paused = false
 	PauseHandler.enabled = false
 	
@@ -43,6 +44,7 @@ func _on_level_selected(level_number: int) -> void:
 		_refresh()
 	else:
 		SaveManager.play_level(level_number)
+		LoadSFX.open_menu()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -51,6 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_back_button_pressed() -> void:
 	if SaveManager.visiting():
 		SaveManager.return_home()
+		LoadSFX.close_menu()
 	else:
 		get_tree().change_scene_to_file("res://UI/start_menu.tscn")
 

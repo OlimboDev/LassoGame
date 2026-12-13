@@ -4,13 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://blg61nxuircvb" path="res://images/16-bit-spike-Sheet.png" id="1_8ryga"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ja5ri"]
-size = Vector2(3.5, 8.125)
+size = Vector2(20, 12.5)
 
 [node name="Spike" type="Area2D" unique_id=642374931]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_7k7bx")
-spike_count = 15
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=611239050]
 texture_filter = 1
@@ -20,6 +19,6 @@ texture = ExtResource("1_8ryga")
 hframes = 4
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1485731631]
-position = Vector2(0, 10)
+position = Vector2(0, 7.5)
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_ja5ri")

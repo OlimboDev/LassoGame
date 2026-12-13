@@ -6,7 +6,6 @@
 [ext_resource type="Theme" uid="uid://cek43ad06xar3" path="res://Theme.tres" id="2_wi0c6"]
 [ext_resource type="Script" uid="uid://cuogsl8xdmuk7" path="res://player/states/idle_state.gd" id="3_e80uo"]
 [ext_resource type="Script" uid="uid://bq8phyvnpopjm" path="res://player/states/walk_state.gd" id="4_cxr5p"]
-[ext_resource type="Texture2D" uid="uid://br54sew5bkhr7" path="res://images/pixellab-cowboy-spider--on-top-of-the-a-1796905815966.png" id="4_hp6x6"]
 [ext_resource type="Script" uid="uid://bqyuuyepe645v" path="res://player/states/sprint_state.gd" id="6_tdg3f"]
 [ext_resource type="Script" uid="uid://shbdksebnhev" path="res://player/states/jump_state.gd" id="7_dtqjt"]
 [ext_resource type="Script" uid="uid://ba716qpuxlst3" path="res://player/states/fall_state.gd" id="9_wi0c6"]
@@ -181,9 +180,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2n1s8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_hp6x6")
 }],
 "loop": 1,
 "name": &"default",
@@ -307,6 +303,7 @@ texture_filter = 1
 position = Vector2(2.75, 2.75)
 scale = Vector2(2.4791665, 2.4791665)
 sprite_frames = SubResource("SpriteFrames_s7wt3")
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390292263]
 position = Vector2(1.5, 5.5)
@@ -344,3 +341,5 @@ metadata/_custom_type_script = "uid://bv6vwxl4bgouy"
 [node name="idle_timer" type="Timer" parent="." unique_id=924473510]
 
 [node name="coyote_timer" type="Timer" parent="." unique_id=294358470]
+wait_time = 0.05
+one_shot = true

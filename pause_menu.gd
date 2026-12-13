@@ -8,6 +8,7 @@ func _ready() -> void:
 
 
 func _on_paused() -> void:
+	LoadSFX.stop_all_loops()
 	visible = get_tree().paused
 
 

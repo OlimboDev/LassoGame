@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://cek43ad06xar3" path="res://Theme.tres" id="1_kloqe"]
 [ext_resource type="Script" uid="uid://b02i6lv44byn" path="res://UI/level_select_button.gd" id="1_mrpfi"]
 [ext_resource type="Script" uid="uid://rsbur1d2118r" path="res://UI/completion_mark.gd" id="2_2l2g4"]
-[ext_resource type="Texture2D" uid="uid://bo3lu6logw70s" path="res://star.svg" id="2_prwof"]
 
 [node name="LevelSelectButton" type="Control" unique_id=582494931]
 custom_minimum_size = Vector2(150, 150)
@@ -32,6 +31,7 @@ grow_vertical = 2
 theme = ExtResource("1_kloqe")
 theme_type_variation = &"LevelSelectButton"
 theme_override_font_sizes/font_size = 36
+text = "0"
 
 [node name="CompletionMark" type="TextureRect" parent="." unique_id=1861016873]
 custom_minimum_size = Vector2(-1, -1)
@@ -40,7 +40,6 @@ offset_left = 89.0
 offset_top = 91.0
 offset_right = 139.0
 offset_bottom = 141.0
-texture = ExtResource("2_prwof")
 expand_mode = 1
 script = ExtResource("2_2l2g4")
 

@@ -9,8 +9,16 @@ const STATE_COLORS: Dictionary = {
 }
 
 
+var last_state: int = 0
+
+func _notification(notification: int) -> void:
+	if notification == NOTIFICATION_EDITOR_PRE_SAVE:
+		texture = null
+	elif notification == NOTIFICATION_EDITOR_POST_SAVE:
+		update_svg_colors(last_state)
+
 func update_svg_colors(current_state: int) -> void:
-	var svg_text: String = FileAccess.get_file_as_string("res://star.svg")
+	var svg_text: String = FileAccess.get_file_as_string("res://star_template.txt")
 	if svg_text == "":
 		return
 

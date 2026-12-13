@@ -1,3 +1,4 @@
+@tool
 class_name LevelButton
 extends Control
 
@@ -22,12 +23,18 @@ signal selected(level: int)
 	set(value):
 		unlocked = value
 		_update_status()
-
+		
+@export var star_only: bool = false:
+	set(value):
+		star_only = value
+		_hide_button()
+	
 
 func _ready() -> void:
 	button.text = str(levelText)
 	completion_mark.update_svg_colors(state)
 	_update_status()
+	_hide_button()
 
 
 func _update_status() -> void:
@@ -39,3 +46,7 @@ func _update_status() -> void:
 
 func _on_button_pressed() -> void:
 	selected.emit(levelText)
+	
+func _hide_button() -> void:
+	if is_node_ready():
+		button.visible = not star_only

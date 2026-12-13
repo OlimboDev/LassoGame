@@ -17,22 +17,23 @@ width = 3
 position = Vector2(60, 664)
 height = 10
 width = 20
+solid = true
 
 [node name="FloorRight" parent="Floor" parent_id_path=PackedInt32Array(1756311548) index="1" unique_id=1232250920 groups=["floor"] instance=ExtResource("4_wq170")]
 position = Vector2(1092, 664)
 height = 10
 width = 20
+solid = true
 
 [node name="Spike" parent="Spikes" parent_id_path=PackedInt32Array(1188423249) index="0" unique_id=642374931 groups=["floor"] instance=ExtResource("2_wq170")]
 position = Vector2(396, 628)
 spike_count = 10
 
-[node name="Flag" parent="." index="6" unique_id=1568892423]
+[node name="Flag" parent="." index="11" unique_id=1568892423]
 position = Vector2(1117, 475)
 
-[node name="Player" parent="." index="8" unique_id=1203384558]
+[node name="Player" parent="." index="13" unique_id=1203384558]
 position = Vector2(76, 481)
-TUTORIAL_TEXT = "Press L to go into lasso
+TUTORIAL_TEXT = "Press E to go into lasso
 Mouse Left to draw
-Enter to confirm
-X to cancel"
+Release to Confirm"

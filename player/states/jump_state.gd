@@ -3,6 +3,8 @@ extends AirState
 const JUMP_VELOCITY = -400.0
 
 func enter() -> void:
+	super.enter()
+	LoadSFX.jump()
 	player.velocity.y = JUMP_VELOCITY
 	player.coyote_timer.stop()
 	sprite.play("jump")
